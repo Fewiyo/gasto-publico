@@ -1,0 +1,136 @@
+/* Identidad Proyecto Ja aplicada al explorador.
+   Tokens por función, no por valor: los gráficos usan --serie-1 y --serie-2 y
+   el texto nunca toma el color de una serie. Paleta de la marca: papel, tinta,
+   ámbar, coral, menta, lila, azul y rosa. Solo modo claro, como la marca. */
+:root {
+  color-scheme: light;
+  --papel: #fff4dd;
+  --tinta: #1e2a3a;
+  --ambar: #ffb627;
+  --coral: #ff6b4a;
+  --menta: #7bd8b0;
+  --lila: #b9a7f2;
+  --azul: #8ec9f5;
+  --rosa: #f59cc8;
+
+  --page: var(--papel);
+  --surface: #ffffff;
+  --ink: var(--tinta);
+  --ink-2: #3b4757;
+  --muted: #55627a;
+  --grid: rgba(30, 42, 58, 0.14);
+  --axis: rgba(30, 42, 58, 0.45);
+  --border: var(--tinta);
+  --wash: rgba(255, 182, 39, 0.22);
+  --link: var(--tinta);
+  /* Series de los gráficos: el azul y el coral de la marca, un tono más
+     hondos para que las barras y líneas se distingan sobre fondo blanco. */
+  --serie-1: #3e8ed0;
+  --serie-2: #f2593a;
+  --serie-tenue: rgba(30, 42, 58, 0.2); /* "el resto" cuando se destaca un solo elemento */
+  --tile: #c4e3f8;
+  --tile-hover: var(--azul);
+  --tile-ink: var(--tinta);
+  --error: #c2331a;
+  --shadow: 4px 5px 0 var(--tinta);
+
+  --display: "Bricolage Grotesque", system-ui, sans-serif;
+  --body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background-color: var(--page);
+  background-image: radial-gradient(rgba(30, 42, 58, 0.13) 1.5px, transparent 1.8px);
+  background-size: 28px 28px;
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--link); text-decoration-thickness: 2px; text-underline-offset: 3px; text-decoration-color: var(--coral); }
+a:hover { background: var(--wash); }
+h1, h2, h3 { font-family: var(--display); line-height: 1.1; margin: 0; letter-spacing: -0.02em; text-wrap: balance; }
+p { margin: 0; }
+:focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; border-radius: 6px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+.contenedor { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+/* Tarjetas y rejillas: sticker de borde grueso y sombra dura */
+.tarjeta {
+  background: var(--surface);
+  border: 3px solid var(--border);
+  border-radius: 24px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+  min-width: 0;
+}
+.rejilla { display: grid; gap: 22px; }
+.rejilla-2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
+.rejilla-kpi { grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+.pila { display: grid; gap: 22px; }
+
+/* Texto auxiliar */
+.lead { color: var(--ink-2); max-width: 70ch; }
+.nota { color: var(--muted); font-size: 13.5px; }
+.num { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+
+/* Botones */
+.boton-texto {
+  background: none; border: 0; padding: 0; font: inherit; color: var(--link); cursor: pointer;
+  text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; text-decoration-color: var(--coral);
+}
+.boton-texto:hover { background: var(--wash); }
+.boton {
+  font: 800 14px/1 var(--display); padding: 11px 16px 10px; border-radius: 999px; cursor: pointer;
+  border: 2px solid var(--border); background: var(--surface); color: var(--ink);
+  box-shadow: 2px 3px 0 var(--tinta); transition: transform 0.15s, box-shadow 0.15s;
+}
+.boton:hover { background: var(--ambar); transform: translate(-1px, -2px); box-shadow: 3px 5px 0 var(--tinta); }
+@media (hover: none) { .boton:hover { transform: none; box-shadow: 2px 3px 0 var(--tinta); } }
+
+/* Tablas */
+.tabla-scroll { overflow-x: auto; }
+table.datos { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+table.datos th, table.datos td {
+  padding: 9px 10px; border-bottom: 1.5px solid var(--grid); text-align: left; vertical-align: top;
+}
+table.datos th {
+  font: 500 11.5px/1.3 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em;
+  border-bottom: 2px solid var(--tinta);
+}
+table.datos .num { text-align: right; }
+
+/* Bloque "¿Cómo leo esto?" */
+details.explica { border-top: 2px dashed var(--grid); padding-top: 10px; }
+details.explica summary { cursor: pointer; color: var(--ink); font: 700 14.5px var(--display); }
+details.explica[open] summary { margin-bottom: 8px; }
+details.explica p, details.explica li { font-size: 14.5px; color: var(--ink-2); }
+details.explica ul { margin: 6px 0 0; padding-left: 20px; }
+
+/* Tooltip compartido por los gráficos */
+.tooltip {
+  position: absolute; z-index: 5; pointer-events: none;
+  background: var(--surface); color: var(--ink);
+  border: 2px solid var(--border); border-radius: 14px;
+  box-shadow: 3px 4px 0 var(--tinta);
+  padding: 9px 12px; font-size: 13px; line-height: 1.4; min-width: 160px; max-width: 280px;
+}
+.tooltip strong { display: block; margin-bottom: 2px; font-family: var(--display); }
+.tooltip .fila { display: flex; justify-content: space-between; gap: 12px; color: var(--ink-2); }
+.tooltip .fila b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 700px) {
+  body { font-size: 16px; }
+  .contenedor { padding: 0 16px; }
+  .tarjeta { padding: 16px; border-radius: 20px; box-shadow: 3px 4px 0 var(--tinta); }
+  .rejilla, .pila { gap: 18px; }
+}
+
+.lista-concentracion { margin: 0; padding-left: 1.1em; display: grid; gap: 10px; font-size: 16px; line-height: 1.5; }
+.lista-concentracion strong { font-family: var(--fuente-titulo, inherit); font-size: 1.25em; }
